@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurulatih Karangan Saya</title>
+  <style>
+    /* ==========================================================================
+       1. GLOBAL STYLES & PASTEL PALETTE
+       ========================================================================== */
+    :root {
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --primary: #4a7c59;
+      --primary-light: #e8f5e9;
+      --accent-blue: #e3f2fd;
+      --accent-yellow: #fffde7;
+      --accent-pink: #fce4ec;
+      --text-dark: #2c3e50;
+      --text-muted: #6c757d;
+      --border-color: #e0e0e0;
+      
+      /* Option Colors */
+      --btn-ya-bg: #e8f5e9;
+      --btn-ya-border: #81c784;
+      --btn-ya-text: #1b5e20;
+      
+      --btn-hampir-bg: #fff8e1;
+      --btn-hampir-border: #ffd54f;
+      --btn-hampir-text: #f57f17;
+      
+      --btn-bantuan-bg: #ffebee;
+      --btn-bantuan-border: #e57373;
+      --btn-bantuan-text: #b71c1c;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding: 20px 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    /* ==========================================================================
+       2. HEADER & INSTRUCTIONS
+       ========================================================================== */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 2px dashed #e0e6ed;
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #2e5b44;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .instructions-box {
+      background-color: #eef7f2;
+      border-left: 5px solid #4a7c59;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1b4332;
+    }
+
+    /* ==========================================================================
+       3. PROGRESS BAR
+       ========================================================================== */
+    .progress-container {
+      margin: 24px 0;
+      background: #f0f0f0;
+      border-radius: 20px;
+      height: 22px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #81c784, #4caf50);
+      transition: width 0.4s ease;
+      border-radius: 20px;
+    }
+
+    .progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* ==========================================================================
+       4. SECTIONS & CHECKLIST ITEMS
+       ========================================================================== */
+    .section-card {
+      background: #fafbfc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      color: #334e68;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d9e2ec;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: #ffffff;
+      border: 1px solid #e1e8ed;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .item-card:hover {
+      border-color: #bcccdc;
+    }
+
+    .item-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #243b53;
+    }
+
+    /* Large Student-Friendly Option Buttons */
+    .options-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .opt-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 12px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 2px solid #ccc;
+      background-color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      user-select: none;
+    }
+
+    .opt-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .opt-btn.active-ya {
+      background-color: var(--btn-ya-bg);
+      border-color: var(--btn-ya-border);
+      color: var(--btn-ya-text);
+      box-shadow: 0 2px 6px rgba(76, 175, 80, 0.2);
+    }
+
+    .opt-btn.active-hampir {
+      background-color: var(--btn-hampir-bg);
+      border-color: var(--btn-hampir-border);
+      color: var(--btn-hampir-text);
+      box-shadow: 0 2px 6px rgba(255, 193, 7, 0.2);
+    }
+
+    .opt-btn.active-bantuan {
+      background-color: var(--btn-bantuan-bg);
+      border-color: var(--btn-bantuan-border);
+      color: var(--btn-bantuan-text);
+      box-shadow: 0 2px 6px rgba(244, 67, 54, 0.2);
+    }
+
+    /* Hints Box Expandable */
+    .hint-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background-color: #fff3e0;
+      border-left: 4px solid #ff9800;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      color: #e65100;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. FEEDFORWARD SECTION
+       ========================================================================== */
+    .feedforward-card {
+      background: #f0f4f8;
+      border: 1px solid #bcccdc;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .radio-options {
+      display: flex;
+      gap: 16px;
+      margin: 12px 0 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+    }
+
+    .text-target {
+      width: 100%;
+      height: 90px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       6. SUMMARY & MOTIVATION SECTION
+       ========================================================================== */
+    .summary-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .counters-grid {
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .counter-badge {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-weight: bold;
+    }
+
+    .badge-ya { background-color: var(--btn-ya-bg); color: var(--btn-ya-text); border: 1px solid var(--btn-ya-border); }
+    .badge-hampir { background-color: var(--btn-hampir-bg); color: var(--btn-hampir-text); border: 1px solid var(--btn-hampir-border); }
+    .badge-bantuan { background-color: var(--btn-bantuan-bg); color: var(--btn-bantuan-text); border: 1px solid var(--btn-bantuan-border); }
+
+    .badge-num {
+      font-size: 1.6rem;
+      display: block;
+    }
+
+    .motivational-msg {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: 1.1rem;
+      font-weight: bold;
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    /* ==========================================================================
+       7. ACTION BUTTONS & MODAL
+       ========================================================================== */
+    .actions-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #fff;
+      background-color: #2e7d32;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+    }
+
+    .btn-submit:hover {
+      background-color: #1b5e20;
+      transform: translateY(-2px);
+    }
+
+    .btn-reset {
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      color: #64748b;
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    /* Modal Banner */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h3 {
+      color: #2e7d32;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-content p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: #334155;
+    }
+
+    .btn-close-modal {
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      background-color: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    /* Mobile Responsive Tweaks */
+    @media (max-width: 600px) {
+      .container { padding: 16px; }
+      .options-group { flex-direction: column; }
+      .opt-btn { width: 100%; }
+      .counters-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- HEADER -->
+  <header>
+    <h1>Jurulatih Karangan Saya</h1>
+    <p class="subtitle">Borang Semakan Kendiri & Sasaran Penambahbaikan Karangan Darjah 6</p>
+    
+    <div class="instructions-box">
+      📌 Rujuk karangan anda semasa membuat semakan. Cari bukti dalam karangan anda sebelum memilih jawapan.
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="progress-text" id="progressText">Kemajuan: 0 / 10 Diselesaikan</div>
+  </div>
+
+  <!-- SECTION 1: PERMULAAN CERITA -->
+  <!-- EDITABLE CHECKLIST ITEMS FOR SECTION 1 BELOW -->
+  <div class="section-card">
+    <h2 class="section-title">1. Permulaan Cerita</h2>
+    
+    <!-- Item 1 -->
+    <div class="item-card" data-item-id="1">
+      <div class="item-text">1. Saya memperkenalkan watak dengan jelas.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(1, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(1, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(1, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-1">💡 Petua: Sebutkan nama, watak utama, dan perwatakan ringkas mereka di awal cerita.</div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="item-card" data-item-id="2">
+      <div class="item-text">2. Saya menggunakan dialog atau imbas kembali.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(2, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(2, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(2, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-2">💡 Petua: Gunakan perkataan terus atau ingatan watak untuk memulakan cerita dengan menarik.</div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="item-card" data-item-id="3">
+      <div class="item-text">3. Saya menerangkan suasana.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(3, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(3, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(3, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-3">💡 Petua: Gambarkan cuaca, tempat, atau keadaan sekeliling (contoh: cuaca cerah, keadaan riuh-rendah).</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ISI CERITA -->
+  <!-- EDITABLE CHECKLIST ITEMS FOR SECTION 2 BELOW -->
+  <div class="section-card">
+    <h2 class="section-title">2. Isi Cerita</h2>
+
+    <!-- Item 4 -->
+    <div class="item-card" data-item-id="4">
+      <div class="item-text">4. Saya menggunakan ASiDiBaMBi.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(4, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(4, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(4, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-4">💡 ASiDiBaMBi → "Siapa? Apa? Di mana? Bila? Mengapa? Bagaimana?"</div>
+    </div>
+
+    <!-- Item 5 -->
+    <div class="item-card" data-item-id="5">
+      <div class="item-text">5. Saya menerangkan emosi watak.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(5, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(5, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(5, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-5">💡 Emosi → "Contoh: gembira, takut, cemas, lega."</div>
+    </div>
+
+    <!-- Item 6 -->
+    <div class="item-card" data-item-id="6">
+      <div class="item-text">6. Saya menggunakan dialog.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(6, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(6, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(6, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-6">💡 Dialog → "Gunakan dialog untuk menghidupkan cerita."</div>
+    </div>
+
+    <!-- Item 7 -->
+    <div class="item-card" data-item-id="7">
+      <div class="item-text">7. Saya menggunakan penanda wacana.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(7, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(7, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(7, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-7">💡 Penanda Wacana → "Pada mulanya..., Selepas itu..., Akhirnya..."</div>
+    </div>
+
+    <!-- Item 8 -->
+    <div class="item-card" data-item-id="8">
+      <div class="item-text">8. Saya menggunakan frasa berbunga atau bandingan semacam.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(8, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(8, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(8, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-8">💡 Frasa berbunga → "Gunakan bahasa yang menarik untuk menggambarkan sesuatu."</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: PENUTUP -->
+  <!-- EDITABLE CHECKLIST ITEMS FOR SECTION 3 BELOW -->
+  <div class="section-card">
+    <h2 class="section-title">3. Penutup</h2>
+
+    <!-- Item 9 -->
+    <div class="item-card" data-item-id="9">
+      <div class="item-text">9. Saya menggunakan Strategi 3M.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(9, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(9, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(9, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-9">💡 Strategi 3M → "Mengimbas kembali, Melahirkan perasaan, Memberikan pengajaran."</div>
+    </div>
+
+    <!-- Item 10 -->
+    <div class="item-card" data-item-id="10">
+      <div class="item-text">10. Penutup saya memberikan pengajaran.</div>
+      <div class="options-group">
+        <button class="opt-btn" onclick="selectOption(10, 'Ya')">Ya</button>
+        <button class="opt-btn" onclick="selectOption(10, 'Hampir')">Hampir</button>
+        <button class="opt-btn" onclick="selectOption(10, 'Bantuan')">Saya Perlukan Bantuan</button>
+      </div>
+      <div class="hint-box" id="hint-10">💡 Pengajaran → "Tuliskan apakah ikhtibar atau nilai murni yang dipelajari oleh watak."</div>
+    </div>
+  </div>
+
+  <!-- FEEDFORWARD SECTION -->
+  <div class="feedforward-card">
+    <h2 class="section-title">Sasaran Penambahbaikan Saya</h2>
+    <p><strong>Pilih bahagian utama yang ingin anda perbaik:</strong></p>
+    
+    <div class="radio-options">
+      <label class="radio-label">
+        <input type="radio" name="targetSection" value="Permulaan Cerita" checked> Permulaan Cerita
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="targetSection" value="Isi Cerita"> Isi Cerita
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="targetSection" value="Penutup Cerita"> Penutup Cerita
+      </label>
+    </div>
+
+    <p style="margin-bottom: 6px;"><strong>Saya akan membaiki...</strong></p>
+    <textarea class="text-target" id="feedforwardText" placeholder="Tuliskan sasaran khusus anda di sini (contoh: Saya akan menambah frasa berbunga dan dialog dalam isi cerita)..."></textarea>
+  </div>
+
+  <!-- SUMMARY SECTION -->
+  <div class="summary-card">
+    <h2 class="section-title" style="justify-content: center; border-bottom: none;">Ringkasan Semakan</h2>
+    
+    <div class="counters-grid">
+      <div class="counter-badge badge-ya">
+        <span class="badge-num" id="countYa">0</span>
+        Ya
+      </div>
+      <div class="counter-badge badge-hampir">
+        <span class="badge-num" id="countHampir">0</span>
+        Hampir
+      </div>
+      <div class="counter-badge badge-bantuan">
+        <span class="badge-num" id="countBantuan">0</span>
+        Perlukan Bantuan
+      </div>
+    </div>
+
+    <div class="motivational-msg" id="motivationalMsg">
+      Sila lengkapkan semakan di atas untuk melihat maklum balas.
+    </div>
+  </div>
+
+  <!-- ACTIONS & BUTTONS -->
+  <div class="actions-container">
+    <button class="btn-submit" onclick="showCompletionReminder()">
+      ✔ Saya Bersedia Membaiki Karangan Saya
+    </button>
+    <button class="btn-reset" onclick="resetForm()">
+      🔄 Set Semula Borang (Reset)
+    </button>
+  </div>
+
+</div>
+
+<!-- MODAL REMINDER POPUP -->
+<div class="modal-overlay" id="reminderModal">
+  <div class="modal-content">
+    <h3>👏 Bagus!</h3>
+    <p>Sekarang kembali ke karangan anda dan lakukan penambahbaikan berdasarkan sasaran yang telah anda pilih.</p>
+    <button class="btn-close-modal" onclick="closeModal()">Teruskan</button>
+  </div>
+</div>
+
+<!-- ==========================================================================
+   JAVASCRIPT LOGIC
+   ========================================================================== -->
+<script>
+  // Total checklist items count
+  const TOTAL_ITEMS = 10;
+  
+  // Store responses: key = item number, value = 'Ya', 'Hampir', or 'Bantuan'
+  const userResponses = {};
+
+  /**
+   * Handle user clicking on option buttons
+   */
+  function selectOption(itemId, choice) {
+    userResponses[itemId] = choice;
+
+    // Find the item card container
+    const itemCard = document.querySelector(`.item-card[data-item-id="${itemId}"]`);
+    const buttons = itemCard.querySelectorAll('.opt-btn');
+
+    // Remove active classes from all buttons in this item
+    buttons.forEach(btn => {
+      btn.classList.remove('active-ya', 'active-hampir', 'active-bantuan');
+    });
+
+    // Highlight the selected button
+    if (choice === 'Ya') {
+      buttons[0].classList.add('active-ya');
+    } else if (choice === 'Hampir') {
+      buttons[1].classList.add('active-hampir');
+    } else if (choice === 'Bantuan') {
+      buttons[2].classList.add('active-bantuan');
+    }
+
+    // Toggle hint visibility: show hint if 'Bantuan' is selected
+    const hintBox = document.getElementById(`hint-${itemId}`);
+    if (hintBox) {
+      if (choice === 'Bantuan') {
+        hintBox.style.display = 'block';
+      } else {
+        hintBox.style.display = 'none';
+      }
+    }
+
+    // Update statistics and UI elements
+    updateProgressAndSummary();
+  }
+
+  /**
+   * Recalculate progress, counts, and motivational message
+   */
+  function updateProgressAndSummary() {
+    let countYa = 0;
+    let countHampir = 0;
+    let countBantuan = 0;
+    const answeredCount = Object.keys(userResponses).length;
+
+    for (const key in userResponses) {
+      if (userResponses[key] === 'Ya') countYa++;
+      else if (userResponses[key] === 'Hampir') countHampir++;
+      else if (userResponses[key] === 'Bantuan') countBantuan++;
+    }
+
+    // Update summary counts
+    document.getElementById('countYa').innerText = countYa;
+    document.getElementById('countHampir').innerText = countHampir;
+    document.getElementById('countBantuan').innerText = countBantuan;
+
+    // Update progress bar
+    const percentage = Math.round((answeredCount / TOTAL_ITEMS) * 100);
+    const progressBar = document.getElementById('progressBar');
+    progressBar.style.width = percentage + '%';
+    document.getElementById('progressText').innerText = `Kemajuan: ${answeredCount} / ${TOTAL_ITEMS} Diselesaikan (${percentage}%)`;
+
+    // Update motivational message
+    const msgBox = document.getElementById('motivationalMsg');
+    
+    if (answeredCount === 0) {
+      msgBox.innerText = "Sila lengkapkan semakan di atas untuk melihat maklum balas.";
+      msgBox.style.backgroundColor = "#f1f5f9";
+      msgBox.style.color = "#334155";
+    } else {
+      if (countYa >= countHampir && countYa >= countBantuan) {
+        msgBox.innerText = "🌟 Syabas! Teruskan usaha anda.";
+        msgBox.style.backgroundColor = "#e8f5e9";
+        msgBox.style.color = "#1b5e20";
+      } else if (countHampir >= countYa && countHampir >= countBantuan) {
+        msgBox.innerText = "👍 Anda hampir berjaya. Semak semula bahagian yang perlu diperbaik.";
+        msgBox.style.backgroundColor = "#fff8e1";
+        msgBox.style.color = "#f57f17";
+      } else {
+        msgBox.innerText = "💪 Pilih satu perkara dahulu untuk diperbaik. Anda pasti boleh!";
+        msgBox.style.backgroundColor = "#ffebee";
+        msgBox.style.color = "#b71c1c";
+      }
+    }
+  }
+
+  /**
+   * Show completion modal reminder
+   */
+  function showCompletionReminder() {
+    document.getElementById('reminderModal').style.display = 'flex';
+  }
+
+  /**
+   * Close modal
+   */
+  function closeModal() {
+    document.getElementById('reminderModal').style.display = 'none';
+  }
+
+  /**
+   * Reset all form selections
+   */
+  function resetForm() {
+    if (confirm("Adakah anda pasti ingin menetapkan semula borang ini?")) {
+      for (const key in userResponses) {
+        delete userResponses[key];
+      }
+
+      // Reset buttons and hints
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.classList.remove('active-ya', 'active-hampir', 'active-bantuan');
+      });
+
+      document.querySelectorAll('.hint-box').forEach(hint => {
+        hint.style.display = 'none';
+      });
+
+      // Reset text area
+      document.getElementById('feedforwardText').value = '';
+
+      // Reset radio to first option
+      const radios = document.getElementsByName('targetSection');
+      if (radios.length > 0) radios[0].checked = true;
+
+      // Update counters
+      updateProgressAndSummary();
+    }
+  }
+</script>
+
+</body>
+</html>
